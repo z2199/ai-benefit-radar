@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 福利雷达 · 每天能领的 AI 额度与省钱正路</title>
+  <meta name="description" content="每天两分钟，看清今天能领的 AI 额度与省钱正路。免费 API、会员福利、折扣订阅，官方原文逐条核验。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="AI 福利雷达首页">
+        <span class="brand-mark">AI</span>
+        <span class="brand-name">福利雷达</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#flash">快讯</a>
+        <a href="#today">今日更新</a>
+        <a href="#ranking">排行榜</a>
+        <a href="#deals">低价订阅</a>
+        <a href="#guides">实操攻略</a>
+        <a href="#library">福利库</a>
+      </nav>
+      <a class="nav-cta" href="#library">查福利 <span aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-badge"><span class="pulse"></span> 每日核验 · 2026-11-27</div>
+          <h1>每天能领的<br><span class="grad">AI 福利</span>，一页看清</h1>
+          <p class="hero-sub">免费 API、会员权益、折扣订阅与开发者专享。官方原文逐条核验，领不到的不写，变了的当天标出。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#library">打开福利库 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#ranking">看排行榜</a>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+        <aside class="hero-panel" aria-label="今日速览">
+          <div class="panel-head">
+            <span class="panel-dot"></span> 今日速览
+            <span class="panel-date" id="panelDate"></span>
+          </div>
+          <div class="panel-body" id="heroPanel"></div>
+          <div class="panel-foot">数据每日更新 · 以官方页面为准</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 快讯 -->
+    <section id="flash" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">FLASH · 临时补充</div>
+            <h2>快讯</h2>
+            <p class="section-desc">突发通道，视官方政策随时变动，先到先得。</p>
+          </div>
+          <span class="count-chip" id="flashCount"></span>
+        </div>
+        <div class="flash-grid" id="flashGrid"></div>
+      </div>
+    </section>
+
+    <!-- 今日更新 -->
+    <section id="today" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">DAILY UPDATE</div>
+            <h2>今日更新 <span class="date-inline" id="updateDate"></span></h2>
+            <p class="section-desc">每天把新增、变动和结束的福利摊开给你看。</p>
+          </div>
+          <span class="status-summary" id="statusSummary"></span>
+        </div>
+        <div class="update-grid" id="updateGrid"></div>
+      </div>
+    </section>
+
+    <!-- 排行榜 -->
+    <section id="ranking" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">VALUE RANKING</div>
+            <h2>排行榜</h2>
+            <p class="section-desc">六大分类按价值与门槛排序，每卡附当前领跑第 1 名。</p>
+          </div>
+          <span class="count-chip" id="rankingCount"></span>
+        </div>
+        <div class="tabs" id="rankingTabs" role="tablist" aria-label="排行榜分类"></div>
+        <div class="rank-grid" id="rankGrid"></div>
+      </div>
+    </section>
+
+    <!-- 低价订阅 -->
+    <section id="deals" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PAID PICKS</div>
+            <h2>低价订阅</h2>
+            <p class="section-desc">免费够用先白领，需要长期主力时对照透明价与质保边界。</p>
+          </div>
+          <span class="count-chip" id="dealsCount"></span>
+        </div>
+        <div class="deal-grid" id="dealGrid"></div>
+      </div>
+    </section>
+
+    <!-- 实操攻略 -->
+    <section id="guides" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">GUIDES</div>
+            <h2>实操攻略</h2>
+            <p class="section-desc">不想花钱也能用上的工具链 —— 从注册、办卡到网关与免费算力。</p>
+          </div>
+          <span class="count-chip" id="guidesCount"></span>
+        </div>
+        <div class="guide-grid" id="guideGrid"></div>
+      </div>
+    </section>
+
+    <!-- 福利库 -->
+    <section id="library" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">BENEFIT LIBRARY</div>
+            <h2>福利库</h2>
+            <p class="section-desc">全部可用，按关键词、地区和类型查。</p>
+          </div>
+          <span class="count-chip" id="libraryCount"></span>
+        </div>
+
+        <div class="filters">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <input type="search" id="searchInput" placeholder="搜关键词，如 免费 API / 学生 / 生图" aria-label="搜索福利">
+          </div>
+          <div class="filter-row">
+            <div class="filter-group" id="regionFilters" role="group" aria-label="按地区筛选"></div>
+            <div class="filter-group" id="typeFilters" role="group" aria-label="按类型筛选"></div>
+          </div>
+        </div>
+
+        <div class="library-list" id="libraryList"></div>
+        <div class="empty-state" id="emptyState" hidden>没找到匹配的福利，换个关键词试试。</div>
+        <div class="load-more-wrap">
+          <button class="btn btn-ghost" id="loadMore">加载更多</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark">AI</span>
+          <span class="brand-name">福利雷达</span>
+        </a>
+        <p>每天两分钟，看清今天能领的 AI 额度与省钱正路。</p>
+        <p class="disclaimer">本站为信息聚合，福利归属与最终解释权归各官方所有。购买前请核对官方原文与条款。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#flash">快讯</a>
+        <a href="#today">今日更新</a>
+        <a href="#ranking">排行榜</a>
+        <a href="#deals">低价订阅</a>
+        <a href="#guides">实操攻略</a>
+        <a href="#library">福利库</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AI 福利雷达</span>
+      <span>官方原文逐条核验 · 领不到的不写</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
